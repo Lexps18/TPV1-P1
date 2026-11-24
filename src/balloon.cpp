@@ -2,15 +2,16 @@
 #include "texture.h"
 #include "rectangle.h"
 #include "game.h"
+#include "playState.h"
 
-Balloon::Balloon(Game* game, Texture* texture, Point2D<> position, Vector2D<> velocity, int color, int balloon_points) 
-	: MobileObject(game, texture, position, SIZE, SIZE, velocity), 
+Balloon::Balloon(PlayState* state, Texture* texture, Point2D<> position, Vector2D<> velocity, int color, int balloon_points)
+	: MobileObject(state, texture, position, SIZE, SIZE, velocity), 
 	color(color), frame(0), explosionTime(0), balloon_points(balloon_points)
 {
 }
 
-Balloon::Balloon(Game* game, int balloonPoints, std::istream& line)
-	: MobileObject(game, game->getTexture(Game::BALLOONS), line),
+Balloon::Balloon(PlayState* state, int balloonPoints, std::istream& line)
+	: MobileObject(state, state->getGame()->getTexture(Game::BALLOONS), line),
 	balloon_points(balloonPoints)
 {
 	line >> color >> frame >> explosionTime;

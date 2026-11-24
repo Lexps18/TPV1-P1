@@ -1,6 +1,6 @@
 #include "gameObject.h"
 
-GameObject::GameObject(Game* game)
+GameObject::GameObject(GameState* game)
 	: game(game)
 {
 }

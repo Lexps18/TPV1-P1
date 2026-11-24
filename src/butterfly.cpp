@@ -2,29 +2,31 @@
 #include "texture.h"
 #include "rectangle.h"
 #include "game.h"
+#include "playState.h"
 
 #include <cmath>
 #include <numbers>
 
 using namespace std;
 
-Butterfly::Butterfly(Game* game, Texture* texture, Point2D<> position, Vector2D<> velocity)
-	: MobileObject(game, texture, position, SIZE, SIZE, velocity),
+Butterfly::Butterfly(PlayState* state, Texture* texture, Point2D<> position, Vector2D<> velocity)
+	: MobileObject(state, texture, position, SIZE, SIZE, velocity),
 	frame(0), frameTime(0), directionTime(DIRECTION_CHANGE_TIME), dead(false)
 {
-	game->butterflyBorn();
+	state->butterflyBorn();
 }
 
-Butterfly::Butterfly(Game* game, std::istream& line)
-	: MobileObject(game, game->getTexture(Game::BUTTERFLY), line)
+Butterfly::Butterfly(PlayState* state, std::istream& line)
+	: MobileObject(state, state->getGame()->getTexture(Game::BUTTERFLY), line),
+	frame(0), frameTime(0), directionTime(0), dead(false)
 {
 	line >> frame >> frameTime >> directionTime >> dead;
 	if(!dead)
-		game->butterflyBorn();
+		state->butterflyBorn();
 }
 
 Butterfly::~Butterfly() {
-	game->butterflyDied();
+	getState()->butterflyDied();
 }
 
 void
@@ -77,7 +79,7 @@ Butterfly::hit(const Rectangle& obj) {
 
 void
 Butterfly::changeDirection() {
-	float angle = game->getRandom(0, 2 * numbers::pi_v<float>);	// dirección: 0 a 360 grados, en radianes
+	float angle = getState()->getRandom(0, 2 * numbers::pi_v<float>);	// dirección: 0 a 360 grados, en radianes
 	velocity = Vector2D<>(cos(angle) * SPEED, sin(angle) * SPEED);
 }
 

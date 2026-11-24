@@ -3,11 +3,12 @@
 #include <SDL3/SDL.h>   // SDL_Event
 #include "vector2D.h"
 #include "sceneObject.h"
+#include "eventHandler.h"
 
 class Texture;
-class Game;
+class PlayState;
 
-class Bow : public SceneObject
+class Bow : public SceneObject, public EventHandler
 {
 public:
 	static constexpr float WIDTH = 105;
@@ -22,8 +23,8 @@ private:
 	void shoot(); //crea una flecha y se la da agame
 
 public:
-	Bow(Game* game, Texture* texture, Point2D<> position, int numArrows);
-	Bow(Game* game, std::istream& line);
+	Bow(PlayState* state, Texture* texture, Point2D<> position, int numArrows);
+	Bow(PlayState* state, std::istream& line);
 
 	void render() const override;
 	bool update(float delta) override;

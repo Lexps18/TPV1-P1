@@ -3,14 +3,16 @@
 #include "texture.h"
 #include "game.h" 
 #include "arrow.h"
+#include "playState.h"
+#include "game.h"
 
-Bow::Bow(Game* game, Texture* texture, Point2D<> position, int numArrows)
-	: SceneObject(game, texture, position, WIDTH, HEIGHT), direction (0, 0), arrows(numArrows), loaded(false)
+Bow::Bow(PlayState* state, Texture* texture, Point2D<> position, int numArrows)
+	: SceneObject(state, texture, position, WIDTH, HEIGHT), direction (0, 0), arrows(numArrows), loaded(false)
 {
 }
 
-Bow::Bow(Game* game, std::istream& line)
-	:SceneObject(game, game->getTexture(Game::BOW), line)
+Bow::Bow(PlayState* state, std::istream& line)
+	:SceneObject(state, state->getGame()->getTexture(Game::BOW), line)
 	, direction(0, 0)
 	, arrows(0)
 	, loaded(false)
@@ -73,10 +75,11 @@ Bow::handleEvent(const SDL_Event& event)
 	}
 }
 
-void 
+void
 Bow::shoot() {
 	Point2D<> start(position.getX() + (WIDTH / 2), position.getY() + (HEIGHT / 2));
-	game->addObject(new Arrow(game, game->getTexture(Game::ARROW), start, Vector2D<>(Arrow::SPEED, 0)));
+	PlayState* state = getState();
+	state->addObject(new Arrow(state, state->getGame()->getTexture(Game::ARROW), start, Vector2D<>(Arrow::SPEED, 0)));
 }
 
 int

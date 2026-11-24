@@ -7,8 +7,8 @@ protected:
 	Vector2D<> velocity;
 
 public:
-	MobileObject(Game* game, Texture* texture, Point2D<> position, float width, float height, Vector2D<> velocity);
-	MobileObject(Game* game, Texture* texture, std::istream& line);
+	MobileObject(PlayState* state, Texture* texture, Point2D<> position, float width, float height, Vector2D<> velocity);
+	MobileObject(PlayState* state, Texture* texture, std::istream& line);
 
 	bool update(float delta) override;
 

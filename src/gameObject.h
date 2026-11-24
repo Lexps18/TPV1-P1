@@ -1,13 +1,13 @@
 #pragma once
-class Game;
+class GameState;
 
 class GameObject
 {
 protected:
-	Game* game;
+	GameState* game;
 
 public:
-	GameObject(Game* game);
+	GameObject(GameState* game);
 	virtual ~GameObject() = default;
 
 	virtual void render() const = 0;

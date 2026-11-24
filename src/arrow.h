@@ -15,8 +15,8 @@ private:
 	int combo;		// globos explotados por esta flecha
 
 public:
-	Arrow(Game* game, Texture* texture, Point2D<> start, Vector2D<> velocity);
-	Arrow(Game* game, std::istream& line);
+	Arrow(PlayState* state, Texture* texture, Point2D<> start, Vector2D<> velocity);
+	Arrow(PlayState* state, std::istream& line);
 	~Arrow() override;
 
 	void render() const override;

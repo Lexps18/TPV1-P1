@@ -1,10 +1,10 @@
 #include "mobileObject.h"
 
-MobileObject::MobileObject(Game* game, Texture* texture, Point2D<> position, float width, float height, Vector2D<> velocity)
-	:SceneObject(game, texture, position, width, height), velocity(velocity) {}
+MobileObject::MobileObject(PlayState* state, Texture* texture, Point2D<> position, float width, float height, Vector2D<> velocity)
+	:SceneObject(state, texture, position, width, height), velocity(velocity) {}
 
-MobileObject::MobileObject(Game* game, Texture* texture, std::istream& line)
-	:SceneObject(game, texture, line) {
+MobileObject::MobileObject(PlayState* state, Texture* texture, std::istream& line)
+	:SceneObject(state, texture, line) {
 	float vX, vY;
 	line >> vX >> vY;
 	velocity = { vX, vY };

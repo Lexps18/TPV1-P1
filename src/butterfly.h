@@ -23,8 +23,8 @@ private:
 	void bounce();
 
 public:
-	Butterfly(Game* game, Texture* texture, Point2D<> position, Vector2D<> velocity);
-	Butterfly(Game* game, std::istream& line);
+	Butterfly(PlayState* state, Texture* texture, Point2D<> position, Vector2D<> velocity);
+	Butterfly(PlayState* state, std::istream& line);
 
 	~Butterfly() override;
 

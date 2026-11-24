@@ -2,24 +2,25 @@
 #include "game.h"
 #include "texture.h"
 #include "rectangle.h"
+#include "playState.h"
 
-Arrow::Arrow(Game* game, Texture* texture, Point2D<> start, Vector2D<> velocity)
-	: MobileObject(game, texture, start, WIDTH, WIDTH / texture->getAspectRatio(), velocity)
+Arrow::Arrow(PlayState* state, Texture* texture, Point2D<> start, Vector2D<> velocity)
+	: MobileObject(state, texture, start, WIDTH, WIDTH / texture->getAspectRatio(), velocity)
 	, combo(0)
 {
 	position = position - Vector2D<>(0, height / 2);
-	game->arrowCreated();	// el juego lleva la cuenta de las flechas en vuelo
+	state->arrowCreated();	// el juego lleva la cuenta de las flechas en vuelo
 }
 
-Arrow::Arrow(Game* game, std::istream& line)
-	: MobileObject(game, game->getTexture(Game::ARROW), line) {
+Arrow::Arrow(PlayState* state, std::istream& line)
+	: MobileObject(state, state->getGame()->getTexture(Game::ARROW), line) {
 	line >> combo;
-	game->arrowCreated();	
+	state->arrowCreated();	
 }
 
 Arrow::~Arrow()
 {
-	game->arrowDestroyed();
+	getState()->arrowDestroyed();
 }
 
 void
@@ -35,7 +36,7 @@ Arrow::update(float delta)
 {
 	MobileObject::update(delta);
 
-	if (game->checkCollision(getTip(), combo)) {
+	if (getState()->checkCollision(getTip(), combo)) {
 		combo++;
 	}
 
