@@ -70,6 +70,9 @@ public:
 	void update(float delta) override;
 	void render() const override;
 
+	// Esc abre el menú de pausa; el resto de eventos van a los oyentes
+	void handleEvent(const SDL_Event& event) override;
+
 	// Añade un objeto de la escena: a la lista de GameState y a la de colisiones.
 	// Con el using se puede seguir usando la versión de GameState para otros objetos
 	using GameState::addObject;

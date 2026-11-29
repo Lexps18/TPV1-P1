@@ -101,6 +101,7 @@
     <ClCompile Include="balloon.cpp" />
     <ClCompile Include="bow.cpp" />
     <ClCompile Include="butterfly.cpp" />
+    <ClCompile Include="button.cpp" />
     <ClCompile Include="eventHandler.cpp" />
     <ClCompile Include="fileDialog.cpp" />
     <ClCompile Include="fileFormatError.cpp" />
@@ -110,8 +111,12 @@
     <ClCompile Include="gameState.cpp" />
     <ClCompile Include="gameStateMachine.cpp" />
     <ClCompile Include="InfoBar.cpp" />
+    <ClCompile Include="label.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="mainMenuState.cpp" />
+    <ClCompile Include="menuState.cpp" />
     <ClCompile Include="mobileObject.cpp" />
+    <ClCompile Include="pauseState.cpp" />
     <ClCompile Include="playState.cpp" />
     <ClCompile Include="rectangle.cpp" />
     <ClCompile Include="sceneObject.cpp" />
@@ -123,6 +128,7 @@
     <ClInclude Include="balloon.h" />
     <ClInclude Include="bow.h" />
     <ClInclude Include="butterfly.h" />
+    <ClInclude Include="button.h" />
     <ClInclude Include="eventHandler.h" />
     <ClInclude Include="fileDialog.h" />
     <ClInclude Include="fileFormatError.h" />
@@ -133,13 +139,21 @@
     <ClInclude Include="gameState.h" />
     <ClInclude Include="gameStateMachine.h" />
     <ClInclude Include="InfoBar.h" />
+    <ClInclude Include="label.h" />
+    <ClInclude Include="mainMenuState.h" />
+    <ClInclude Include="menuState.h" />
     <ClInclude Include="mobileObject.h" />
+    <ClInclude Include="pauseState.h" />
     <ClInclude Include="playState.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="sceneObject.h" />
     <ClInclude Include="sdlError.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vector2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ProyectoSDL.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

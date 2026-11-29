@@ -7,6 +7,7 @@
 #include "texture.h"
 #include "playState.h"
 #include "sdlError.h"
+#include "mainMenuState.h"
 
 using namespace std;
 
@@ -28,7 +29,16 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	{"arrow.png"},
 	{"balloons.png", 7, 6},
 	{"butterfly.png", 4, 10},
-	{"digits.png", 1, 10}
+	{"digits.png", 1, 10},
+	{"menuBackground.png"},
+	{"texts/nuevaPartida.png"},
+	{"texts/cargarPartida.png"},
+	{"texts/guardarPartida.png"},
+	{"texts/continuar.png"},
+	{"texts/volverAlMenu.png"},
+	{"texts/salir.png"},
+	{"texts/nivel.png"},
+	{"texts/puntuacion.png"}
 };
 
 Game::Game()
@@ -55,8 +65,8 @@ Game::Game()
 			auto [name, nrows, ncols] = textureList[i];
 			textures[i] = new Texture(renderer, (imgRoot + name).c_str(), nrows, ncols);
 		}
-		// Estado inicial (en el paso 4 será el menú principal)
-		pushState(new PlayState(this));
+		// El juego empieza en el menú principal
+		pushState(new MainMenuState(this));
 	}
 	catch (...) {
 		// Si falla el constructor, el destructor no se llamará

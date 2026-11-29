@@ -14,6 +14,7 @@
 #include "rectangle.h"
 #include "InfoBar.h"
 #include "butterfly.h"
+#include "pauseState.h"
 
 #include "fileNotFoundError.h"
 #include "fileFormatError.h"
@@ -105,6 +106,15 @@ PlayState::update(float delta)
 		cout << "Has perdido: no quedan mariposas. Puntuacion: " << score << endl;
 		endGame();
 	}
+}
+
+void
+PlayState::handleEvent(const SDL_Event& event)
+{
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
+		getGame()->pushState(new PauseState(getGame()));	// la pausa se pone encima de la partida
+	else
+		GameState::handleEvent(event);	// el resto, a los oyentes (el arco)
 }
 
 void
