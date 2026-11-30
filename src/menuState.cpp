@@ -9,9 +9,10 @@ MenuState::MenuState(Game* game)
 }
 
 Button*
-MenuState::addButton(Game::TextureName textureName, float y)
+MenuState::addButton(Game::TextureName textureName)
 {
-	Button* button = new Button(this, getGame()->getTexture(textureName), { Game::WINDOW_WIDTH / 2.0f, y });
+	Button* button = new Button(this, getGame()->getTexture(textureName), { BUTTON_X, nextButtonY });
+	nextButtonY += BUTTON_SPACING;	// el siguiente botón irá más abajo
 	addObject(button);
 	addEventListener(button);
 	return button;

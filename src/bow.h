@@ -28,8 +28,7 @@ public:
 
 	void render() const override;
 	bool update(float delta) override;
-	void handleEvent(const SDL_Event& event);
-	void handleKeyUp(SDL_Keycode key);
+	void handleEvent(const SDL_Event& event) override;
 
 	int getArrows() const;
 	void setArrows(int numArrows);

@@ -12,11 +12,10 @@ class InfoBar : public GameObject
 private:
 	Texture* arrowTexture;	// para dibujar las flechas
 	Texture* numberTexture;	// para dibujar los numeros
-
-	const PlayState* getState() const;
+	const PlayState* playState;	// la partida de la que muestra los datos
 
 public:
-	InfoBar(GameState* state, Texture* arrowTexture, Texture* numberTexture);
+	InfoBar(PlayState* state, Texture* arrowTexture, Texture* numberTexture);
 
 	void render() const override;
 	bool update(float delta) override;

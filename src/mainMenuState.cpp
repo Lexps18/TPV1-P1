@@ -6,15 +6,15 @@
 MainMenuState::MainMenuState(Game* game)
 	: MenuState(game)
 {
-	Button* newGame = addButton(Game::NEW_GAME_TEXT, 250);
+	Button* newGame = addButton(Game::NEW_GAME_TEXT);
 	newGame->connect([this]() {
 		// La partida se pone encima del menú: al acabar, se vuelve aquí
 		getGame()->pushState(new PlayState(getGame()));
 		});
 
-	addButton(Game::LOAD_GAME_TEXT, 330);	// cargar partida: pendiente (FileDialog)
+	addButton(Game::LOAD_GAME_TEXT);	// cargar partida: pendiente (FileDialog)
 
-	Button* exit = addButton(Game::EXIT_TEXT, 410);
+	Button* exit = addButton(Game::EXIT_TEXT);
 	exit->connect([this]() {
 		// Sin estados en la pila, el bucle de Game termina
 		getGame()->popState();

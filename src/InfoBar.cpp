@@ -15,25 +15,25 @@ constexpr float ICON_SPACING = 5;	// hueco entre dos flechitas
 
 constexpr float DIGIT_WIDTH = 30;	// ancho de cada cifra en pantalla
 
-InfoBar::InfoBar(GameState* state, Texture* arrowTexture, Texture* numberTexture)
-	: GameObject(state)
+InfoBar::InfoBar(PlayState* playState, Texture* arrowTexture, Texture* numberTexture)
+	: GameObject(playState)
 	, arrowTexture(arrowTexture)
 	, numberTexture(numberTexture)
-{
-}
+	, playState(playState)
+{}
 
 void
 InfoBar::render() const {
 	// Una flechita por cada flecha que le queda al arco, en fila arriba a la izquierda
 	float iconHeight = ICON_WIDTH / arrowTexture->getAspectRatio();
-	for (int i = 0; i < getState()->getArrowsLeft(); i++) {
+	for (int i = 0; i < playState->getArrowsLeft(); i++) {
 		SDL_FRect dest{ MARGIN + i * (ICON_WIDTH + ICON_SPACING), MARGIN, ICON_WIDTH, iconHeight };
 		arrowTexture->render(dest);
 	}
 
 	// Puntuación arriba a la derecha
 	float digitHeight = DIGIT_WIDTH / numberTexture->getAspectRatio();
-	int remaining = getState()->getScore();
+	int remaining = playState->getScore();
 	int i = 0;
 	while (remaining > 0 || i == 0) {
 		int digit = remaining % 10;	// la última cifra
@@ -49,11 +49,5 @@ bool
 InfoBar::update(float)
 {
 	return true;	// no cambia por sí sola
-}
-
-const PlayState*
-InfoBar::getState() const
-{
-	return static_cast<const PlayState*>(game);	// seguro: el constructor solo acepta un PlayState
 }
 	
