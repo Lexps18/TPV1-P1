@@ -69,9 +69,6 @@
     <ClCompile Include="gameState.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
-    <ClCompile Include="eventHandler.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
     <ClCompile Include="playState.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>

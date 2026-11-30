@@ -102,7 +102,6 @@
     <ClCompile Include="bow.cpp" />
     <ClCompile Include="butterfly.cpp" />
     <ClCompile Include="button.cpp" />
-    <ClCompile Include="eventHandler.cpp" />
     <ClCompile Include="fileDialog.cpp" />
     <ClCompile Include="fileFormatError.cpp" />
     <ClCompile Include="fileNotFoundError.cpp" />
