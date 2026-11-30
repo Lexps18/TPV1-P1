@@ -2,6 +2,7 @@
 
 #include "texture.h"
 #include "button.h"
+#include "fileDialog.h"
 
 MenuState::MenuState(Game* game)
 	:GameState(game)
@@ -23,4 +24,13 @@ MenuState::render() const
 {
 	getGame()->getTexture(Game::MENU_BACKGROUND)->render();	// fondo a pantalla completa
 	GameState::render();	// los botones
+}
+
+FileDialog*
+MenuState::addFileDialog()
+{
+	FileDialog* dialog = new FileDialog(this);
+	dialog->addFilter("Partidas guardadas (*.txt)", "txt");
+	addObject(dialog);
+	return dialog;
 }

@@ -112,7 +112,7 @@ void
 PlayState::handleEvent(const SDL_Event& event)
 {
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
-		getGame()->pushState(new PauseState(getGame()));	// la pausa se pone encima de la partida
+		getGame()->pushState(new PauseState(getGame(), this));	// la pausa se pone encima de la partida
 	else
 		GameState::handleEvent(event);	// el resto, a los oyentes (el arco)
 }

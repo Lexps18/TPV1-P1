@@ -4,6 +4,7 @@
 #include "game.h"
 
 class Button;
+class FileDialog;
 
 class MenuState : public GameState
 {
@@ -20,6 +21,9 @@ protected:
 
 	// Crea un botón centrado debajo del anterior y lo añade a la lista de objetos y a la de oyentes
 	Button* addButton(Game::TextureName textureName);
+
+	// Crea un cuadro de diálogo para elegir partidas guardadas y lo añade a la lista de objetos
+	FileDialog* addFileDialog();
 
 public:
 	void render() const override;
