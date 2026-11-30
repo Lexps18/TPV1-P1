@@ -146,14 +146,10 @@
     <ClInclude Include="pauseState.h" />
     <ClInclude Include="playState.h" />
     <ClInclude Include="rectangle.h" />
-    <ClInclude Include="resource.h" />
     <ClInclude Include="sceneObject.h" />
     <ClInclude Include="sdlError.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vector2D.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="ProyectoSDL.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
